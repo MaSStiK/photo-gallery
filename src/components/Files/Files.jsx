@@ -1,44 +1,45 @@
-"use client";
-import { useEffect, useState, useRef, useContext } from "react";
+"use client"
+import { useEffect, useState, useRef } from "react"
 import Link from "next/link"
-import { DataContext } from "@/components/Context";
-import { useParams } from "next/navigation";
-import Image from "next/image";
-import Loader from "@/components/Loader/Loader";
-import Fullscreen from "@/components/Fullscreen/Fullscreen";
-import Masonry from "masonry-layout";
+import { useParams } from "next/navigation"
+import Image from "next/image"
+
+import useGalleryData from "@/hooks/useGalleryData"
+import Loader from "@/components/Loader/Loader"
+import Fullscreen from "@/components/Fullscreen/Fullscreen"
+import Masonry from "masonry-layout"
 
 import "./Files.scss";
 
 export default function Files() {
-    const Context = useContext(DataContext);
-    const { galleryName } = useParams();
-    const [Folder, setFolder] = useState(null);
-    const [FullScreenSrc, setFullScreenSrc] = useState("");
-    const grid = useRef(null);
+    const GalleryData = useGalleryData()
+    const { galleryName } = useParams()
+    const [Folder, setFolder] = useState([])
+    const [FullScreenSrc, setFullScreenSrc] = useState("")
+    const grid = useRef(null)
 
     useEffect(() => {
-        if (!Context.Gallery || Context.Gallery.length === 0) {
-            setFolder(null);
-            return;
+        if (!GalleryData) {
+            setFolder([])
+            return
         }
 
-        const currentFolder = findFolder(Context.Gallery, decodeURIComponent(galleryName));
-        setFolder(currentFolder);
-    }, [galleryName, Context.Gallery]);
+        findFolder(Context, decodeURIComponent(galleryName))
+        
+    }, [galleryName, GalleryData])
 
     function findFolder(data, name) {
-        return data.find(folder => folder.folderName === name.replaceAll("_", " "));
+        setFolder(data.find(folder => folder.folderName === name.replaceAll("_", " ")))
     }
 
     function openFS(src) { // Открытие полноэкранного просмотра
-        document.body.style.overflow = "hidden";
-        setFullScreenSrc(src);
+        document.body.style.overflow = "hidden"
+        setFullScreenSrc(src)
     }
 
     function closeFS() { // Закрытие полноэкранного просмотра
-        document.body.style.overflow = "auto";
-        setFullScreenSrc("");
+        document.body.style.overflow = "auto"
+        setFullScreenSrc("")
     }
 
     useEffect(() => {
@@ -51,16 +52,16 @@ export default function Files() {
             percentPosition: true, // Позволяет работать с % ширинами
             fitWidth: false, // Контейнер растягивается на 100%
             // horizontalOrder: true // Приоритет заполнения слева на право
-        });
+        })
 
         // Перестраиваем на реcайз (необязательно, но помогает)
-        const onResize = () => masonry.layout();
-        window.addEventListener("resize", onResize);
+        const onResize = () => masonry.layout()
+        window.addEventListener("resize", onResize)
         return () => {
-            window.removeEventListener("resize", onResize);
-            masonry.destroy();
+            window.removeEventListener("resize", onResize)
+            masonry.destroy()
         };
-    }, [Folder]);
+    }, [Folder])
 
     if (Folder === undefined) return ( // Если папка не найдена
         <div className="folder-not-found">

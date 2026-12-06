@@ -1,5 +1,6 @@
-@import "./text.css";
-@import "./button.css";
+@import "./base/flex.css";
+@import "./base/typography.css";
+@import "./UI/button.css";
 
 :root {
     /* Основные цвета */

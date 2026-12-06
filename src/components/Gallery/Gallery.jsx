@@ -1,26 +1,26 @@
-"use client";
-import { useEffect, useState, useContext } from "react";
-import { DataContext } from "@/components/Context";
-import Link from "next/link";
-import Image from "next/image";
-import Loader from "@/components/Loader/Loader";
+"use client"
+import Link from "next/link"
+import Image from "next/image"
+import Loader from "@/components/Loader/Loader"
 
-import "./Gallery.scss";
+import useGalleryData from "@/hooks/useGalleryData"
+
+import "./Gallery.scss"
 
 export default function Gallery() {
-    const Context = useContext(DataContext);
-    
+    const GalleryData = useGalleryData()
+
     // Если папки не загрузились - отображает Loader
-    if (!Context.Gallery.length) return <Loader />;
+    if (!GalleryData) return <Loader />
 
     return (
         <section className="gallery">
-            {Context.Gallery.map((folder, i) => {
+            {GalleryData.map((folder) => {
                 const preview = require(`../../../gallery/${folder.folderName}/${folder.folderPreview}`)
                 const href = `/gallery/${folder.folderName.replaceAll(" ", "_")}`
-                
+
                 return (
-                    <Link className="folder" key={i} href={href}>
+                    <Link className="folder" key={folder.folderName} href={href}>
                         <div className="folder__image">
                             <Image
                                 src={preview}
@@ -32,8 +32,8 @@ export default function Gallery() {
                             <h3>{folder.folderName}</h3>
                         </div>
                     </Link>
-                );
+                )
             })}
         </section>
-    );
+    )
 }

@@ -17,10 +17,12 @@ export default function Gallery({ folders }) {
     return (
         <section className="gallery">
             {galleryFolders.map((folder) => {
-                const href = `/gallery/${folder.folderPath.split("/").map(encodeURIComponent).join("/")}`
-
                 return (
-                    <Link className="folder" key={folder.folderPath} href={href}>
+                    <Link
+                        className="folder"
+                        key={folder.folderPath}
+                        href={folder.folderHref}
+                    >
                         <div className="folder__image">
                             {folder.folderPreview && (
                                 <Image

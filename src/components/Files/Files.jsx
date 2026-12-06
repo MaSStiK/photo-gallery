@@ -21,8 +21,8 @@ export default function Files() {
     // Поиск папки с учётом вложенности
     const Folder = galleryPath.reduce((parent, name) => {
         return parent?.folders.find(folder =>
-            folder.folderName === name ||
-            encodeURIComponent(folder.folderName) === name
+            folder.folderSlug === name ||
+            encodeURIComponent(folder.folderSlug) === name
         )
     }, { folders: GalleryData ?? [] })
 

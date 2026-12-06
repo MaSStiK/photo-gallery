@@ -13,6 +13,11 @@ const IMAGE_EXTENSIONS = new Set([
     ".avif"
 ])
 
+// Формирование названия папки для URL
+function getFolderSlug(name) {
+    return name.trim().toLowerCase().replace(/\s+/g, "-")
+}
+
 async function readGalleryFolder(segments = []) {
     const folderPath = path.join(GALLERY_ROOT, ...segments)
     const entries = await readdir(folderPath, { withFileTypes: true })
@@ -55,9 +60,15 @@ async function readGalleryFolder(segments = []) {
         ?? folders.find(folder => folder.folderPreview)?.folderPreview
         ?? null
 
+    const folderName = segments.at(-1) ?? "gallery"
+    const folderSlug = getFolderSlug(folderName)
+    const folderHref = ["/gallery", ...segments.map(getFolderSlug).map(encodeURIComponent)].join("/")
+
     return {
-        folderName: segments.at(-1) ?? "gallery",
+        folderName,
         folderPath: segments.join("/"),
+        folderSlug,
+        folderHref,
         folderPreview,
         birthtimeMs: info.birthtimeMs,
         folders,

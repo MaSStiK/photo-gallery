@@ -1,11 +1,11 @@
 import Header from "@/components/Header/Header"
-import Gallery from "@/components/Gallery/Gallery"
+import AlbumList from "@/components/AlbumList/AlbumList"
 
 export default function GalleryPage() {
     return (
         <article>
             <Header />
-            <Gallery />
+            <AlbumList />
         </article>
     )
 }

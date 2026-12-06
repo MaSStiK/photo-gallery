@@ -8,9 +8,9 @@ import imgMinus from "@/assets/svg/Minus.svg"
 import imgFullscreen from "@/assets/svg/Fullscreen.svg"
 import imgCross from "@/assets/svg/Cross.svg"
 
-import "./Fullscreen.scss"
+import "./PhotoViewer.scss"
 
-const Controls = () => {
+const PhotoViewerControls = () => {
     const { zoomIn, zoomOut, resetTransform } = useControls()
 
     return (
@@ -28,7 +28,7 @@ const Controls = () => {
     )
 }
 
-export default function Fullscreen({ src, closeFunc }) {
+export default function PhotoViewer({ src, closeFunc }) {
     return (
         <div className="fullscreen">
             <button
@@ -40,7 +40,7 @@ export default function Fullscreen({ src, closeFunc }) {
             </button>
 
             <TransformWrapper initialScale={1}>
-                <Controls />
+                <PhotoViewerControls />
 
                 <TransformComponent>
                     <div className="fullscreen__image-wrapper">

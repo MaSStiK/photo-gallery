@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 
 import Header from "@/components/Header/Header"
-import Files from "@/components/Files/Files"
+import AlbumContent from "@/components/AlbumContent/AlbumContent"
 import Loader from "@/components/Loader/Loader"
 
 export default function FolderPage() {
@@ -12,7 +12,7 @@ export default function FolderPage() {
             </Suspense>
 
             <Suspense fallback={<Loader />}>
-                <Files />
+                <AlbumContent />
             </Suspense>
         </article>
     )

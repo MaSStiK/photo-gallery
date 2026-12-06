@@ -7,13 +7,13 @@ import { MasonryPhotoAlbum } from "react-photo-album"
 
 import useGalleryData from "@/hooks/useGalleryData"
 import Loader from "@/components/Loader/Loader"
-import Fullscreen from "@/components/Fullscreen/Fullscreen"
-import Gallery from "@/components/Gallery/Gallery"
+import Fullscreen from "@/components/PhotoViewer/PhotoViewer"
+import AlbumList from "@/components/AlbumList/AlbumList"
 
 import "react-photo-album/masonry.css"
-import "./Files.scss"
+import "./AlbumContent.scss"
 
-export default function Files() {
+export default function AlbumContent() {
     const GalleryData = useGalleryData()
     const { galleryPath } = useParams()
     const [FullScreenSrc, setFullScreenSrc] = useState("")
@@ -63,7 +63,7 @@ export default function Files() {
 
             {/* Отображение вложенных папок */}
             {Folder.folders.length > 0 && (
-                <Gallery folders={Folder.folders} />
+                <AlbumList folders={Folder.folders} />
             )}
 
             {/* Отображение фотографий */}

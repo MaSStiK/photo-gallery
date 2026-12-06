@@ -8,20 +8,23 @@ import { MasonryPhotoAlbum } from "react-photo-album"
 import useGalleryData from "@/hooks/useGalleryData"
 import Loader from "@/components/Loader/Loader"
 import Fullscreen from "@/components/Fullscreen/Fullscreen"
+import Gallery from "@/components/Gallery/Gallery"
 
 import "react-photo-album/masonry.css"
 import "./Files.scss"
 
 export default function Files() {
     const GalleryData = useGalleryData()
-    const { galleryName } = useParams()
+    const { galleryPath } = useParams()
     const [FullScreenSrc, setFullScreenSrc] = useState("")
 
-    const Folder = GalleryData?.find(folder => {
-        const name = folder.folderName.replaceAll(" ", "_")
-
-        return name === galleryName || encodeURIComponent(name) === galleryName
-    })
+    // Поиск папки с учётом вложенности
+    const Folder = galleryPath.reduce((parent, name) => {
+        return parent?.folders.find(folder =>
+            folder.folderName === name ||
+            encodeURIComponent(folder.folderName) === name
+        )
+    }, { folders: GalleryData ?? [] })
 
     function openFS(src) { // Открытие полноэкранного просмотра
         setFullScreenSrc(src)
@@ -54,60 +57,58 @@ export default function Files() {
         </div>
     )
 
-    const photos = Folder.files.map(file => {
-        const image = require(`../../../gallery/${Folder.folderName}/${file}`)
-        const src = image.default ?? image
-
-        return {
-            src: src.src,
-            width: src.width,
-            height: src.height,
-            alt: file,
-            key: file,
-            original: src
-        }
-    })
-
     return (
         <section className="files">
             <h1>{Folder.folderName}</h1>
 
-            <div className="grid">
-                <MasonryPhotoAlbum
-                    photos={photos}
-                    spacing={10}
-                    columns={width => {
-                        if (width < 480) return 2
-                        if (width < 768) return 3
-                        if (width < 1200) return 4
+            {/* Отображение вложенных папок */}
+            {Folder.folders.length > 0 && (
+                <Gallery folders={Folder.folders} />
+            )}
 
-                        return 5
-                    }}
-                    sizes={{ size: "100vw" }}
-                    onClick={({ photo }) => openFS(photo.original)}
-                    componentsProps={{
-                        button: { className: "file__image" }
-                    }}
-                    render={{
-                        image: ({ alt, sizes }, { photo, width, height }) => (
-                            <div style={{
-                                position: "relative",
-                                width: "100%",
-                                aspectRatio: `${width} / ${height}`
-                            }}>
-                                <Image
-                                    src={photo.src}
-                                    alt={alt}
-                                    sizes={sizes}
-                                    fill
-                                    loading="lazy"
-                                    draggable={false}
-                                />
-                            </div>
-                        )
-                    }}
-                />
-            </div>
+            {/* Отображение фотографий */}
+            {Folder.files.length > 0 && (
+                <div className="grid">
+                    <MasonryPhotoAlbum
+                        photos={Folder.files}
+                        spacing={10}
+                        columns={width => {
+                            if (width < 480) return 2
+                            if (width < 768) return 3
+                            if (width < 1200) return 4
+
+                            return 5
+                        }}
+                        sizes={{ size: "100vw" }}
+                        onClick={({ photo }) => openFS(photo.src)}
+                        componentsProps={{
+                            button: { className: "file__image" }
+                        }}
+                        render={{
+                            image: ({ alt = "", sizes }, { photo, width, height }) => (
+                                <div
+                                    className="file__image-wrapper"
+                                    style={{ aspectRatio: `${width} / ${height}` }}
+                                >
+                                    <Image
+                                        src={photo.src}
+                                        alt={alt}
+                                        sizes={sizes}
+                                        fill
+                                        loading="lazy"
+                                        draggable={false}
+                                    />
+                                </div>
+                            )
+                        }}
+                    />
+                </div>
+            )}
+
+            {/* Если папка пуста */}
+            {!Folder.folders.length && !Folder.files.length && (
+                <p className="folder-empty">Папка пуста</p>
+            )}
 
             {FullScreenSrc && <Fullscreen src={FullScreenSrc} closeFunc={closeFS} />}
         </section>

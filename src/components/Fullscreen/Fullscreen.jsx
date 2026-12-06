@@ -1,5 +1,6 @@
+"use client"
 import Image from "next/image"
-import { TransformWrapper, TransformComponent, useControls } from "react-zoom-pan-pinch";
+import { TransformWrapper, TransformComponent, useControls } from "react-zoom-pan-pinch"
 // https://github.com/BetterTyped/react-zoom-pan-pinch#readme
 
 import imgPlus from "@/assets/svg/Plus.svg"
@@ -11,6 +12,7 @@ import "./Fullscreen.scss"
 
 const Controls = () => {
     const { zoomIn, zoomOut, resetTransform } = useControls()
+
     return (
         <div className="fullscreen__controls flex-col">
             <button title="Приблизить картинку" onClick={() => zoomIn()}>
@@ -29,17 +31,28 @@ const Controls = () => {
 export default function Fullscreen({ src, closeFunc }) {
     return (
         <div className="fullscreen">
-            <button className="fullscreen__close tp" onClick={closeFunc}>
-                <Image src={imgCross} alt="center" />
+            <button
+                className="fullscreen__close tp"
+                title="Закрыть"
+                onClick={closeFunc}
+            >
+                <Image src={imgCross} alt="close" />
             </button>
 
-            <TransformWrapper
-                initialScale={1}
-            >
+            <TransformWrapper initialScale={1}>
                 <Controls />
+
                 <TransformComponent>
                     <div className="fullscreen__image-wrapper">
-                        <Image src={src} alt="full-screen" draggable="false" />
+                        <div className="fullscreen__image">
+                            <Image
+                                src={src}
+                                alt="full-screen"
+                                fill
+                                unoptimized
+                                draggable={false}
+                            />
+                        </div>
                     </div>
                 </TransformComponent>
             </TransformWrapper>

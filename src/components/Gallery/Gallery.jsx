@@ -7,27 +7,32 @@ import useGalleryData from "@/hooks/useGalleryData"
 
 import "./Gallery.scss"
 
-export default function Gallery() {
+export default function Gallery({ folders }) {
     const GalleryData = useGalleryData()
+    const galleryFolders = folders ?? GalleryData
 
     // Если папки не загрузились - отображает Loader
-    if (!GalleryData) return <Loader />
+    if (!galleryFolders) return <Loader />
 
     return (
         <section className="gallery">
-            {GalleryData.map((folder) => {
-                const preview = require(`../../../gallery/${folder.folderName}/${folder.folderPreview}`)
-                const href = `/gallery/${folder.folderName.replaceAll(" ", "_")}`
+            {galleryFolders.map((folder) => {
+                const href = `/gallery/${folder.folderPath.split("/").map(encodeURIComponent).join("/")}`
 
                 return (
-                    <Link className="folder" key={folder.folderName} href={href}>
+                    <Link className="folder" key={folder.folderPath} href={href}>
                         <div className="folder__image">
-                            <Image
-                                src={preview}
-                                alt={"preview"}
-                                priority
-                            />
+                            {folder.folderPreview && (
+                                <Image
+                                    src={folder.folderPreview}
+                                    alt=""
+                                    fill
+                                    sizes="100vw"
+                                    draggable={false}
+                                />
+                            )}
                         </div>
+
                         <div className="folder__label">
                             <h3>{folder.folderName}</h3>
                         </div>

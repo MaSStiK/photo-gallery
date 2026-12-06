@@ -20,10 +20,6 @@
 }
 
 .photo-viewer__controls {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-
     position: absolute;
     top: 50%;
     right: 4px;
@@ -37,11 +33,6 @@
 
 .photo-viewer__controls img {
     filter: invert(1);
-}
-
-/* Отключаем transition */
-.photo-viewer div {
-    transition: none;
 }
 
 /* Блок удерживающий картинку по центру */

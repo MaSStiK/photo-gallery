@@ -43,12 +43,12 @@ button {
     cursor: pointer;
 
     @media (hover: hover) {
-        &:is(:hover, :focus-visible) {
+        &:hover {
             background-color: var(--button-default-hover);
         }
     }
 
-    &:active {
+    &:is(:active, :focus-visible) {
         background-color: var(--button-default-hover);
     }
 }
@@ -56,6 +56,8 @@ button {
 /* Обводка при табуляции */
 :is(a, button, .button):focus-visible { outline: 2px solid var(--black); }
 
+/* Стандартная анимация переходов */
+.button,
 .default-transition {
     transition:
         background-color 0.15s ease,

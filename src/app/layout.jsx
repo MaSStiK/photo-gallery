@@ -1,4 +1,5 @@
 import { Inter, Montserrat } from "next/font/google"
+import clsx from "clsx"
 
 import "./app.css"
 import "./app-phone.css"
@@ -22,8 +23,10 @@ export const metadata = {
 }
 
 export default function RootLayout({ children }) {
+    const classes = clsx(inter.variable, montserrat.variable)
+
     return (
-        <html lang="ru" className={`${inter.variable} ${montserrat.variable}`}>
+        <html lang="ru" className={classes}>
             <body>
                 {children}
             </body>

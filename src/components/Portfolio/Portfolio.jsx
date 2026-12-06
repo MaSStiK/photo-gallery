@@ -1,5 +1,7 @@
-"use client";
+"use client"
 import Image from "next/image"
+import clsx from "clsx"
+
 import normalImg from "@/assets/photos/normal.webp"
 import heightImg from "@/assets/photos/height.webp"
 import wideImg from "@/assets/photos/wide.webp"
@@ -22,17 +24,22 @@ export default function Portfolio() {
         {image: normalImg},
         {image: normalImg},
     ]
+
     return (
         <div className="portfolio">
-            {Photos.map((photo, i) => (
-                <div className={`portfolio__image ${photo.class ? photo.class : ""}`} key={i}>
-                    <Image
-                        src={photo.image}
-                        alt="Picture of the author"
-                        draggable="false"
-                    />
-                </div>
-            ))}
+            {Photos.map((photo, i) => {
+                const classes = clsx("portfolio__image", photo.class)
+
+                return (
+                    <div className={classes} key={i}>
+                        <Image
+                            src={photo.image}
+                            alt="Picture of the author"
+                            draggable="false"
+                        />
+                    </div>
+                )
+            })}
         </div>
     )
 }

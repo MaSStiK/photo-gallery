@@ -14,7 +14,7 @@ const PhotoViewerControls = () => {
     const { zoomIn, zoomOut, resetTransform } = useControls()
 
     return (
-        <div className="photo-viewer__controls flex-col">
+        <div className="flex-col photo-viewer__controls">
             <button title="Приблизить картинку" onClick={() => zoomIn()}>
                 <Image src={imgPlus} alt="zoom-in" />
             </button>

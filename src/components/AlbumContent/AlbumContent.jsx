@@ -51,7 +51,7 @@ export default function AlbumContent() {
     if (Folder === undefined) return ( // Если папка не найдена
         <div className="album-content__not-found">
             <p>Папка не найдена!</p>
-            <Link href="/gallery" className="album-content__back-link">
+            <Link href="/gallery" className="button">
                 В галерею
             </Link>
         </div>

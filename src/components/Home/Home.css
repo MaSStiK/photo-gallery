@@ -8,10 +8,6 @@
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-
-    @media screen and (max-width: 900px) {
-        padding: 40px 20px;
-    }
 }
 
 .home__content {
@@ -38,20 +34,30 @@
     & a {
         color: var(--white);
         font-size: var(--fs-xxlarge);
-        border-bottom: 2px solid transparent;
         text-decoration: none;
-        transition: border-color 0.2s ease;
+        border-bottom: 2px solid transparent;
 
-        @media screen and (max-width: 900px) {
-            font-size: var(--fs-medium);
-        }
-
-        /* Наведение на пк */
         @media (hover: hover) {
-            &:hover,
-            &:focus-visible {
+            &:hover {
                 border-bottom-color: var(--white);
             }
         }
+
+        &:is(:focus-visible, :active) {
+            border-bottom-color: var(--white);
+        }
+
+        &:focus-visible {
+            outline-color: var(--white);
+        }
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .home {
+        padding: 40px 20px;
+    }
+    .home__content a {
+        font-size: var(--fs-medium);
     }
 }

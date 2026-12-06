@@ -25,12 +25,14 @@ header ul {
             border-bottom-color: var(--black);
         }
 
-        /* Наведение на пк */
         @media (hover: hover) {
-            &:hover,
-            &:focus-visible {
+            &:hover {
                 border-bottom-color: var(--black);
             }
+        }
+
+        &:is(:active, :focus-visible) {
+            border-bottom-color: var(--black);
         }
     }
 }

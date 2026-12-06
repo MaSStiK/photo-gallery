@@ -1,12 +1,4 @@
-html, body {
-    width: 100%;
-    height: 100%;
-}
-
-body {
-    background-color: var(--bg-primary);
-}
-
+/* TODO: Убрать лишние Article и Section */
 /* Блок страницы */
 article {
     width: min(1280px, 100%);
@@ -24,26 +16,22 @@ section {
 }
 
 
-/* Разделитель */
-hr {
-    width: 100%;
-    border: none; /* Отключаем стандартную обводку и ставим обводку 2px */
-    border-bottom: 2px solid var(--border-primary);
-}
-
+/* Современные браузеры */
 @supports (scrollbar-color: auto) {
     html {
-        scrollbar-color: #b3b3b3 var(--bg-primary);
+        scrollbar-color: #b3b3b3 var(--bg-primary); /* Цвет ползунка и дорожки */
     }
-  }
-  
-@supports selector(::-webkit-scrollbar) {
-    html::-webkit-scrollbar {
-        background: #b3b3b3;
-        width: 12px;
+}
 
+/* Браузеры без поддержки scrollbar-color */
+@supports not (scrollbar-color: auto) {
+    /* Полоса прокрутки */
+    html::-webkit-scrollbar {
+        background-color: var(--bg-primary); /* Цвет дорожки */
     }
+
+    /* Ползунок прокрутки */
     html::-webkit-scrollbar-thumb {
-        background: var(--bg-primary);
+        background-color: #b3b3b3; /* Цвет ползунка */
     }
 }

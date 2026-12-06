@@ -1,7 +1,7 @@
-import Menu from "@/components/Menu/Menu"
+import Home from "@/components/Home/Home"
 
 export default function HomePage() {
     return (
-        <Menu />
+        <Home />
     )
 }

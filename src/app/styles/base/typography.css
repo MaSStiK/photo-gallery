@@ -1,31 +1,29 @@
 :root {
     /* Размеры текста */
-    --fs-xxlarge: 32px;
-    --fs-xlarge:  24px;
-    --fs-large:   20px;
+    --fs-xxlarge: 40px;
+    --fs-xlarge:  32px;
+    --fs-large:   24px;
     --fs-medium:  16px;
     --fs-small:   14px;
     --fs-tiny:    12px;
 
     /* Жирность текста */
-    --fw-bold:      700;
-    --fw-semibold:  600;
-    --fw-medium:    500;
-    --fw-regular:   400;
+    --fw-bold:     700;
+    --fw-semibold: 600;
+    --fw-medium:   500;
+    --fw-regular:  400;
 
-    --font-base: var(--font-inter), sans-serif;          /* Основной шрифт */
-    --font-heading: var(--font-playfair-display), serif; /* Шрифт для заголовков */
-}
+    --font-base: var(--font-inter), sans-serif;         /* Основной шрифт */
+    --font-heading: var(--font-montserrat), sans-serif; /* Шрифт для заголовков */
 
-/* Мобильная версия */
-@media screen and (max-width: 900px) {
-    :root {
+    /* Мобильная версия */
+    @media screen and (max-width: 900px) {
         --fs-xxlarge: 28px;
         --fs-xlarge:  24px;
-        --fs-large:   18px;
-        --fs-medium:  14px;
-        --fs-small:   12px;
-        --fs-tiny :   10px;
+        --fs-large:   20px;
+        --fs-medium:  16px;
+        --fs-small:   14px;
+        --fs-tiny:    12px;
     }
 }
 
@@ -42,7 +40,7 @@ h1, .h1 {
 
 h2, .h2 {
     font-family: var(--font-heading);
-    font-size: var(--fs-xxlarge);
+    font-size: var(--fs-xlarge);
     font-weight: var(--fw-semibold);
 }
 
@@ -73,16 +71,8 @@ p, .p, span, label { font-size: var(--fs-medium); }
 .fw-regular  { font-weight: var(--fw-regular); }
 
 /* Цвет текста */
-.text-white      { color: var(--white); }
-.text-light-gray { color: var(--light-gray); }
-.text-gray       { color: var(--gray); }
-.text-dark-gray  { color: var(--dark-gray); }
-.text-red        { color: var(--red); }
-.text-orange     { color: var(--orange); }
-.text-yellow     { color: var(--yellow); }
-.text-green      { color: var(--green); }
-.text-blue       { color: var(--blue); }
-.text-purple     { color: var(--purple); }
+.text-white { color: var(--white); }
+.text-black { color: var(--black); }
 
 /* Текст по центру */
 .text-center { text-align: center;}
@@ -96,12 +86,12 @@ p, .p, span, label { font-size: var(--fs-medium); }
 /* Тег Link */
 a {
     font-size: var(--fs-medium);
-    color: var(--purple);
+    color: var(--black);
 }
 
 .text-link {
     font-size: var(--fs-medium);
-    color: var(--purple);
+    color: var(--black);
     text-decoration: underline;
     cursor: pointer;
 }

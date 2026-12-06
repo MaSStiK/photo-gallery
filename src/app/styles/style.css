@@ -1,5 +1,6 @@
 @import "./base/flex.css";
 @import "./base/typography.css";
+
 @import "./UI/button.css";
 
 :root {
@@ -13,12 +14,20 @@
 * {
     padding: 0;
     margin: 0;
-
     box-sizing: border-box;
+}
+
+ul, ol {
     list-style-type: none;
+}
+
+html {
     scroll-behavior: smooth;
     color-scheme: light;
+}
 
-    /* TODO: Исправить на класс для transition */
-    transition: .2s all;
+body {
+    background-color: var(--bg-primary);
+    font-family: var(--font-base);
+    font-weight: var(--fw-regular);
 }

@@ -19,23 +19,18 @@ header ul {
     margin-top: 40px;
 
     & a {
-        font-size: var(--p);
         border-bottom: 2px solid transparent;
 
         &.active {
-            border-bottom-color: black;
+            border-bottom-color: var(--black);
         }
 
         /* Наведение на пк */
         @media (hover: hover) {
             &:hover,
             &:focus-visible {
-                border-bottom-color: black;
+                border-bottom-color: var(--black);
             }
         }
-    }
-
-    & a.active {
-        border-bottom-color: black;
     }
 }

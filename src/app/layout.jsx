@@ -1,4 +1,4 @@
-import { Inter, Playfair_Display } from "next/font/google"
+import { Inter, Montserrat } from "next/font/google"
 
 import "./app.css"
 import "./app-phone.css"
@@ -10,9 +10,9 @@ const inter = Inter({
     display: "swap"
 })
 
-const playfairDisplay = Playfair_Display({
+const montserrat = Montserrat({
     subsets: ["latin", "cyrillic"],
-    variable: "--font-playfair-display",
+    variable: "--font-montserrat",
     display: "swap"
 })
 
@@ -23,7 +23,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="ru" className={`${inter.variable} ${playfairDisplay.variable}`}>
+        <html lang="ru" className={`${inter.variable} ${montserrat.variable}`}>
             <body>
                 {children}
             </body>

@@ -8,7 +8,7 @@ import imgMinus from "@/assets/svg/Minus.svg"
 import imgFullscreen from "@/assets/svg/Fullscreen.svg"
 import imgCross from "@/assets/svg/Cross.svg"
 
-import "./PhotoViewer.scss"
+import "./PhotoViewer.css"
 
 const PhotoViewerControls = () => {
     const { zoomIn, zoomOut, resetTransform } = useControls()
@@ -32,7 +32,7 @@ export default function PhotoViewer({ src, closeFunc }) {
     return (
         <div className="photo-viewer">
             <button
-                className="photo-viewer__close tp"
+                className="photo-viewer__close flex-center"
                 title="Закрыть"
                 onClick={closeFunc}
             >

@@ -1,54 +1,107 @@
-/* Gill Sans MT | Для заголовков */
-@import url('https://fonts.cdnfonts.com/css/gill-sans-mt-2');
-
 :root {
-    --white-text: #f0f0f0;
-    
     /* Размеры текста */
-    --h1: 40px;
-    --h2: 35px;
-    --h3: 35px;
-    --p: 20px;
+    --fs-xxlarge: 32px;
+    --fs-xlarge:  24px;
+    --fs-large:   20px;
+    --fs-medium:  16px;
+    --fs-small:   14px;
+    --fs-tiny:    12px;
+
+    /* Жирность текста */
+    --fw-bold:      700;
+    --fw-semibold:  600;
+    --fw-medium:    500;
+    --fw-regular:   400;
+
+    --font-base: var(--font-inter), sans-serif;          /* Основной шрифт */
+    --font-heading: var(--font-playfair-display), serif; /* Шрифт для заголовков */
 }
 
+/* Мобильная версия */
 @media screen and (max-width: 900px) {
     :root {
-        --h1: 24px;
-        --h2: 20px;
-        --h3: 18px;
-        --p: 14px;
+        --fs-xxlarge: 28px;
+        --fs-xlarge:  24px;
+        --fs-large:   18px;
+        --fs-medium:  14px;
+        --fs-small:   12px;
+        --fs-tiny :   10px;
     }
 }
 
-* {
-    color: black;
-    font-size: var(--p);
-    font-weight: 400;
-    word-break: break-word;
-}
+/* Шрифт */
+.font-base    { font-family: var(--font-base); }
+.font-heading { font-family: var(--font-heading); }
 
-/* Стили для текста */
+/* Размер текста */
 h1, .h1 {
-    font-size: var(--h1);
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: var(--fs-xxlarge);
+    font-weight: var(--fw-bold);
 }
 
 h2, .h2 {
-    font-size: var(--h2);
-    font-weight: 400;
+    font-family: var(--font-heading);
+    font-size: var(--fs-xxlarge);
+    font-weight: var(--fw-semibold);
 }
 
 h3, .h3 {
-    font-size: var(--h3);
-    font-weight: 400;
+    font-family: var(--font-heading);
+    font-size: var(--fs-large);
+    font-weight: var(--fw-semibold);
 }
 
-p, .p {
-    font-size: var(--p);
-    font-weight: 400;
-    white-space: pre-wrap;
+h4, .h4 {
+    font-family: var(--font-heading);
+    font-size: var(--fs-large);
+    font-weight: var(--fw-semibold);
 }
 
+p, .p, span, label { font-size: var(--fs-medium); }
+.fs-xxlarge  { font-size: var(--fs-xxlarge); }
+.fs-xlarge   { font-size: var(--fs-xlarge); }
+.fs-large    { font-size: var(--fs-large); }
+.fs-medium   { font-size: var(--fs-medium); }
+.fs-small    { font-size: var(--fs-small); }
+.fs-tiny     { font-size: var(--fs-tiny); }
+
+/* Толщина текста */
+.fw-bold     { font-weight: var(--fw-bold); }
+.fw-semibold { font-weight: var(--fw-semibold); }
+.fw-medium   { font-weight: var(--fw-medium); }
+.fw-regular  { font-weight: var(--fw-regular); }
+
+/* Цвет текста */
+.text-white      { color: var(--white); }
+.text-light-gray { color: var(--light-gray); }
+.text-gray       { color: var(--gray); }
+.text-dark-gray  { color: var(--dark-gray); }
+.text-red        { color: var(--red); }
+.text-orange     { color: var(--orange); }
+.text-yellow     { color: var(--yellow); }
+.text-green      { color: var(--green); }
+.text-blue       { color: var(--blue); }
+.text-purple     { color: var(--purple); }
+
+/* Текст по центру */
+.text-center { text-align: center;}
+
+/* Текст без декораций */
+.text-decoration-none { text-decoration: none; }
+
+/* Подчеркнутый текст */
+.text-underline { text-decoration: underline; }
+
+/* Тег Link */
 a {
-    text-decoration: none;
+    font-size: var(--fs-medium);
+    color: var(--purple);
+}
+
+.text-link {
+    font-size: var(--fs-medium);
+    color: var(--purple);
+    text-decoration: underline;
+    cursor: pointer;
 }

@@ -1,7 +1,7 @@
 .portfolio {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--gap-small);
+    gap: var(--gap-3);
 }
 
 .portfolio__image {

@@ -2,7 +2,7 @@
 import Link from "next/link"
 import NavLink from "@/components/NavLink/NavLink"
 
-import "./Header.scss"
+import "./Header.css"
 
 export default function Header() {
     return (

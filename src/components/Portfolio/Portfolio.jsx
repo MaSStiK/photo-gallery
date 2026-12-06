@@ -4,7 +4,7 @@ import normalImg from "@/assets/photos/normal.webp"
 import heightImg from "@/assets/photos/height.webp"
 import wideImg from "@/assets/photos/wide.webp"
 
-import "./Portfolio.scss"
+import "./Portfolio.css"
 
 export default function Portfolio() {
     const Photos = [

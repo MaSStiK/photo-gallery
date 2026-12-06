@@ -4,26 +4,23 @@ header {
     align-items: center;
     margin-bottom: 40px;
 
-    h1 {
-        font-family: "Gill Sans MT", Calibri, sans-serif;
+    & h1 {
         text-transform: uppercase;
     }
     
-    h2 {
-        font-family: "Gill Sans MT", Calibri, sans-serif;
+    & h2 {
         letter-spacing: 2px;
     }
 }
 
 header ul {
     display: flex;
-    gap: var(--gap-medium);
+    gap: var(--gap-5);
     margin-top: 40px;
 
-    a {
+    & a {
         font-size: var(--p);
         border-bottom: 2px solid transparent;
-        /* padding: 0 var(--gap-small); */
 
         &.active {
             border-bottom-color: black;
@@ -36,10 +33,9 @@ header ul {
                 border-bottom-color: black;
             }
         }
+    }
 
-        /* На телефоне подчеркнута ссылка */
-        // @media (hover: none) {
-        //     border-bottom-color: black;
-        // }
+    & a.active {
+        border-bottom-color: black;
     }
 }

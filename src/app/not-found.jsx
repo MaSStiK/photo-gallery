@@ -8,7 +8,7 @@ export default function NotFound () {
             <Header />
             <p>Страница не найдена!</p>
             <Link href="/">
-                <button style={{width: "200px"}}>На главную</button>
+                <button className="button">На главную</button>
             </Link>
         </article>
     )

@@ -6,9 +6,8 @@
     /* Основные цвета */
     --bg-primary: #eeeeee;
 
-    /* Отступы между и внутри блоков */
-    --gap-small: 12px;
-    --gap-medium: 20px;
+    --white: #FFFFFF;
+    --black: #000000;
 }
 
 * {
@@ -20,5 +19,6 @@
     scroll-behavior: smooth;
     color-scheme: light;
 
+    /* TODO: Исправить на класс для transition */
     transition: .2s all;
 }

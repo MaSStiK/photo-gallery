@@ -5,7 +5,7 @@ import Loader from "@/components/Loader/Loader"
 
 import useGalleryData from "@/hooks/useGalleryData"
 
-import "./AlbumList.scss"
+import "./AlbumList.css"
 
 export default function AlbumList({ folders }) {
     const GalleryData = useGalleryData()

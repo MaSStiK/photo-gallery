@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link"
 
-import "./Menu.scss"
+import "./Menu.css"
 
 export default function Menu() {
     return (

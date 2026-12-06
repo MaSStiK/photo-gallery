@@ -11,7 +11,7 @@ import PhotoViewer from "@/components/PhotoViewer/PhotoViewer"
 import AlbumList from "@/components/AlbumList/AlbumList"
 
 import "react-photo-album/masonry.css"
-import "./AlbumContent.scss"
+import "./AlbumContent.css"
 
 export default function AlbumContent() {
     const GalleryData = useGalleryData()

@@ -1,96 +1,57 @@
 :root {
     /* Цвета кнопок */
-    --button-bg: #d4d4d4;
-    --button-hover: #bdbdbd;
-
-    --button-bg-tp: transparent;
-    --button-hover-tp: #a8a8a888;
+    --button-default: #d4d4d4;
+    --button-default-hover: #bdbdbd;
 
     /* Обычная кнопка */
     --button-height: 36px;
-    --button-img: 24px;
-
-    /* Большая кнопка (для профиля и тд.) */
-    --button-height-big: 48px;
-    --button-img-big: 36px;
-
-    /* padding и gap для одинакового значения с другими элементами */
-    --button-padding: 4px;
-    --button-gap: 4px;
-
 }
 
-/* Обычная кнопка (Серая) */
+/* Отключаем стили у стандартной кнопки */
+/* Подходит для любых интерактивных элементов */
 button {
-    width: min(300px, 100%);
+    padding: 0;
+    border-radius: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+/* Стили для кнопки */
+/* Подходит для любых элементов которым надо придать стандартные для кнопки стили */
+.button {
+    min-width: var(--button-height);
+    height: var(--button-height);
     min-height: var(--button-height);
-    padding: var(--button-padding);
+    padding: 0 var(--gap-2);
 
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: var(--button-gap);
+    gap: var(--gap-1);
 
     color: black;
-    font-size: var(--p);
+    font-size: var(--p); /* TODO: Исправить --p в типографии */
     text-decoration: none;
 
-    outline: none;
-    border: none;
     border-radius: 4px;
-    background-color: var(--button-bg);
+    background-color: var(--button-default);
 
     overflow: hidden;
     user-select: none;
     cursor: pointer;
-}
 
-button.tp {
-    background-color: var(--button-bg-tp);
-}
-
-/* Отключенная кнопка */
-button:disabled {
-    cursor: not-allowed;
-    color: var(--text-dark);
-    background-color: var(--button-bg-disabled);
-}
-
-/* Текст внутри отключенной кнопки */
-button:disabled p {
-    color: var(--text-dark);
-}
-
-/* Наведение на пк */
-@media (hover: hover) {
-    button:hover,
-    button:focus-visible {
-        background-color: var(--button-hover);
+    @media (hover: hover) {
+        &:is(:hover, :focus-visible) {
+            background-color: var(--button-default-hover);
+        }
     }
 
-    button.tp:hover,
-    button.tp:focus-visible {
-        background-color: var(--button-hover-tp);
-    }
-
-    button:disabled:hover,
-    button:disabled:focus-visible {
-        background-color: var(--button-bg-disabled);
+    &:active {
+        background-color: var(--button-default-hover);
     }
 }
 
-
-/* Клик на телефоне */
-@media (hover: none) {
-    button:active {
-        background-color: var(--button-hover);
-    }
-
-    button.tp:active {
-        background-color: var(--button-hover-tp);
-    }
-
-    button:disabled:active {
-        background-color: var(--button-bg-disabled);
-    }
-}
+/* Обводка при табуляции */
+:is(a, button, .button):focus-visible { outline: 2px solid black; }

@@ -1,7 +1,7 @@
 .album-content {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-small);
+    gap: var(--gap-3);
 }
 
 .album-content > h1 {
@@ -11,7 +11,7 @@
 .album-content__not-found {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-medium);
+    gap: var(--gap-5);
     align-items: center;
 }
 

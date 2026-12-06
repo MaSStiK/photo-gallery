@@ -56,12 +56,12 @@
 
     box-sizing: border-box;
     cursor: grab;
-    padding: var(--gap-medium);
+    padding: var(--gap-5);
 }
 
 @media screen and (max-width: 900px) {
     .photo-viewer__image-wrapper {
-        padding: var(--gap-small);
+        padding: var(--gap-3);
     }
 }
 
@@ -87,6 +87,6 @@
     z-index: 2;
 
     position: absolute;
-    top: 4px;
-    right: 4px;
+    top: var(--gap-1);
+    right: var(--gap-1);
 }

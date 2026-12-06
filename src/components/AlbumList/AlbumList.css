@@ -2,7 +2,7 @@
 .album-list {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-medium);
+    gap: var(--gap-5);
 }
 
 /* Папка */
@@ -33,7 +33,7 @@
     position: absolute;
     inset: 0;
 
-    img {
+    & img {
         display: block;
         object-fit: cover;
 
@@ -53,9 +53,7 @@
     justify-content: center;
     align-items: center;
 
-    h3 {
-        font-family: "Gill Sans MT", Calibri, sans-serif;
-        font-weight: 700;
-        color: var(--white-text);
+    & h3 {
+        color: var(--white);
     }
 }

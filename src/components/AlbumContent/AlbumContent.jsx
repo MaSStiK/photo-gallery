@@ -7,7 +7,7 @@ import { MasonryPhotoAlbum } from "react-photo-album"
 
 import useGalleryData from "@/hooks/useGalleryData"
 import Loader from "@/components/Loader/Loader"
-import Fullscreen from "@/components/PhotoViewer/PhotoViewer"
+import PhotoViewer from "@/components/PhotoViewer/PhotoViewer"
 import AlbumList from "@/components/AlbumList/AlbumList"
 
 import "react-photo-album/masonry.css"
@@ -49,16 +49,16 @@ export default function AlbumContent() {
     if (!GalleryData) return <Loader /> // Если папка загружается - отображаем Loader
 
     if (Folder === undefined) return ( // Если папка не найдена
-        <div className="folder-not-found">
+        <div className="album-content__not-found">
             <p>Папка не найдена!</p>
-            <Link href="/gallery" className="folder-not-found__link">
+            <Link href="/gallery" className="album-content__back-link">
                 В галерею
             </Link>
         </div>
     )
 
     return (
-        <section className="files">
+        <section className="album-content">
             <h1>{Folder.folderName}</h1>
 
             {/* Отображение вложенных папок */}
@@ -68,7 +68,7 @@ export default function AlbumContent() {
 
             {/* Отображение фотографий */}
             {Folder.files.length > 0 && (
-                <div className="grid">
+                <div className="album-content__grid">
                     <MasonryPhotoAlbum
                         photos={Folder.files}
                         spacing={10}
@@ -82,12 +82,12 @@ export default function AlbumContent() {
                         sizes={{ size: "100vw" }}
                         onClick={({ photo }) => openFS(photo.src)}
                         componentsProps={{
-                            button: { className: "file__image" }
+                            button: { className: "album-content__photo" }
                         }}
                         render={{
                             image: ({ alt = "", sizes }, { photo, width, height }) => (
                                 <div
-                                    className="file__image-wrapper"
+                                    className="album-content__photo-wrapper"
                                     style={{ aspectRatio: `${width} / ${height}` }}
                                 >
                                     <Image
@@ -107,10 +107,10 @@ export default function AlbumContent() {
 
             {/* Если папка пуста */}
             {!Folder.folders.length && !Folder.files.length && (
-                <p className="folder-empty">Папка пуста</p>
+                <p className="album-content__empty">Папка пуста</p>
             )}
 
-            {FullScreenSrc && <Fullscreen src={FullScreenSrc} closeFunc={closeFS} />}
+            {FullScreenSrc && <PhotoViewer src={FullScreenSrc} closeFunc={closeFS} />}
         </section>
     )
 }

@@ -15,7 +15,7 @@ export default function AlbumList({ folders }) {
     if (!galleryFolders) return <Loader />
 
     return (
-        <section className="gallery">
+        <section className="album-list">
             {galleryFolders.map((folder) => {
                 return (
                     <Link

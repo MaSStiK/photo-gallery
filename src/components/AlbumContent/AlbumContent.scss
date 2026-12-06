@@ -1,28 +1,28 @@
-.folder-not-found {
+.album-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-small);
+}
+
+.album-content > h1 {
+    text-align: center;
+}
+
+.album-content__not-found {
     display: flex;
     flex-direction: column;
     gap: var(--gap-medium);
     align-items: center;
 }
 
-.files {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-small);
-
-    > h1 {
-        text-align: center;
-    }
-}
-
-.grid {
+.album-content__grid {
     /* React Photo Album самостоятельно рассчитывает размеры и расположение карточек */
     width: 100%;
     margin: 0 auto;
 }
 
 /* Карточка */
-.file__image {
+.album-content__photo {
     display: block;
     cursor: pointer;
     border: none;
@@ -31,17 +31,17 @@
     overflow: hidden;
 }
 
-.file__image-wrapper {
+.album-content__photo-wrapper {
     position: relative;
     width: 100%;
-
-    img {
-        display: block;
-        object-fit: cover;
-        user-select: none;
-    }
 }
 
-.folder-empty {
+.album-content__photo-wrapper img {
+    display: block;
+    object-fit: cover;
+    user-select: none;
+}
+
+.album-content__empty {
     text-align: center;
 }

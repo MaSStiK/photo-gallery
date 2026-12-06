@@ -14,7 +14,7 @@ const PhotoViewerControls = () => {
     const { zoomIn, zoomOut, resetTransform } = useControls()
 
     return (
-        <div className="fullscreen__controls flex-col">
+        <div className="photo-viewer__controls flex-col">
             <button title="Приблизить картинку" onClick={() => zoomIn()}>
                 <Image src={imgPlus} alt="zoom-in" />
             </button>
@@ -30,9 +30,9 @@ const PhotoViewerControls = () => {
 
 export default function PhotoViewer({ src, closeFunc }) {
     return (
-        <div className="fullscreen">
+        <div className="photo-viewer">
             <button
-                className="fullscreen__close tp"
+                className="photo-viewer__close tp"
                 title="Закрыть"
                 onClick={closeFunc}
             >
@@ -43,8 +43,8 @@ export default function PhotoViewer({ src, closeFunc }) {
                 <PhotoViewerControls />
 
                 <TransformComponent>
-                    <div className="fullscreen__image-wrapper">
-                        <div className="fullscreen__image">
+                    <div className="photo-viewer__image-wrapper">
+                        <div className="photo-viewer__image">
                             <Image
                                 src={src}
                                 alt="full-screen"

@@ -12,7 +12,7 @@ const asyncGalleryDataAtom = atom(async () => {
 
     const data = await res.json()
 
-    return data.gallery.sort((a, b) => b.birthtimeMs - a.birthtimeMs)
+    return data.gallery
 })
 
 /**

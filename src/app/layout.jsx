@@ -2,7 +2,6 @@ import { Inter, Montserrat } from "next/font/google"
 import clsx from "clsx"
 
 import "./app.css"
-import "./app-phone.css"
 import "./styles/style.css"
 
 const inter = Inter({

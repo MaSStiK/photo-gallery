@@ -1,10 +1,19 @@
 /* Содержимое альбома */
 .album-content {
-    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     gap: var(--gap-3);
+}
+
+/* Кнопка возврата */
+.album-content > .button {
+    align-self: center;
+}
+
+/* Название альбома */
+.album-content > h1 {
+    text-align: center;
 }
 
 /* Сообщение о пустом альбоме */

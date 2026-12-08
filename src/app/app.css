@@ -2,17 +2,12 @@ main {
     width: min(1280px, 100%);
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     gap: var(--gap-5);
 
     padding: var(--gap-5);
     margin: 0 auto;
 }
-
-section {
-    width: 100%;
-}
-
 
 /* Современные браузеры */
 @supports (scrollbar-color: auto) {

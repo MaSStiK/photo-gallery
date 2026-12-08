@@ -1,3 +1,4 @@
+/* Сетка портфолио */
 .portfolio {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -8,24 +9,30 @@
     }
 }
 
+/* Карточка фотографии */
 .portfolio__image {
-    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
 
-    img {
+    & img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
 }
 
+/* Фотография на две колонки */
 .image-2c {
     grid-column: span 2;
 }
 
+/* Фотография на две строки */
 .image-2r {
     grid-row: span 2;
 }
 
+/* Фотография на всю ширину */
 .image-wide {
-    grid-column: -1 / 1;
+    grid-column: 1 / -1;
 }

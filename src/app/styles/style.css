@@ -6,9 +6,11 @@
 :root {
     /* Основные цвета */
     --bg-primary: #FAF9F7;
-    --white: #FFFFFF;
-    --black: #000000;
     --accent: #d9a36a;
+
+    --white: #FFFFFF;
+    --black: #171717;
+    --gray:  #737373;
 }
 
 * {

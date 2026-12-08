@@ -5,10 +5,10 @@
 
 :root {
     /* Основные цвета */
-    --bg-primary: #eeeeee;
-
+    --bg-primary: #FAF9F7;
     --white: #FFFFFF;
     --black: #000000;
+    --accent: #d9a36a;
 }
 
 * {

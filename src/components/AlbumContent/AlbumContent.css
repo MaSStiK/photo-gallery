@@ -7,11 +7,6 @@
     gap: var(--gap-3);
 }
 
-/* Кнопка возврата к родительскому альбому */
-.album-content__back {
-    /* width: fit-content; */
-}
-
 /* Сообщение о пустом альбоме */
 .album-content__empty {
     text-align: center;

@@ -35,7 +35,7 @@ button {
     font-size: var(--fs-medium);
     text-decoration: none;
 
-    border-radius: 4px;
+    border-radius: 6px;
     background-color: var(--button-default);
 
     overflow: hidden;

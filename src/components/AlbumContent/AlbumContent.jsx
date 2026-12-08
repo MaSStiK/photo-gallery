@@ -1,6 +1,7 @@
 "use client"
 import Link from "next/link"
 import { useParams } from "next/navigation"
+import { ArrowLeft } from "lucide-react"
 
 import useGalleryData from "@/hooks/useGalleryData"
 import Loader from "@/components/Loader/Loader"
@@ -37,8 +38,14 @@ export default function AlbumContent() {
 
     return (
         <div className="album-content">
-            <Link className="button album-content__back" href={BackHref}>
-                ← Back
+            <Link
+                className="button"
+                href={BackHref}
+                title="Back"
+                aria-label="Back to parent album"
+            >
+                <ArrowLeft size={24} aria-hidden="true" />
+                Back
             </Link>
 
             <h1>{Folder.folderName}</h1>

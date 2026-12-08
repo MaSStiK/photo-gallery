@@ -4,7 +4,7 @@
     --button-default-hover: #bdbdbd;
 
     /* Обычная кнопка */
-    --button-height: 36px;
+    --button-height: 44px;
 }
 
 /* Отключаем стили у стандартной кнопки */
@@ -24,7 +24,7 @@ button {
     min-width: var(--button-height);
     height: var(--button-height);
     min-height: var(--button-height);
-    padding: 0 var(--gap-2);
+    padding: 0 var(--gap-4);
 
     display: flex;
     justify-content: center;

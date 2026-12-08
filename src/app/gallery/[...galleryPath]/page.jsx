@@ -6,14 +6,16 @@ import Loader from "@/components/Loader/Loader"
 
 export default function FolderPage() {
     return (
-        <article>
+        <>
             <Suspense fallback={null}>
                 <Header />
             </Suspense>
 
-            <Suspense fallback={<Loader />}>
-                <AlbumContent />
-            </Suspense>
-        </article>
+            <main>
+                <Suspense fallback={<Loader />}>
+                    <AlbumContent />
+                </Suspense>
+            </main>
+        </>
     )
 }

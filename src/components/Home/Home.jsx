@@ -7,10 +7,10 @@ export default function Home() {
     return (
         <div className="home">
             <div className="home__content">
-                <h1>Iakov Ovchinnikov</h1>
-                <h2>Photographer</h2>
+                <h1 className="text-white">Iakov Ovchinnikov</h1>
+                <h2 className="text-white">Photographer</h2>
                 <nav>
-                    <ul>
+                    <ul className="flex-col gap-5">
                         <li>
                             <Link className="default-transition" href="/portfolio">Portfolio</Link>
                         </li>

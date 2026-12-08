@@ -3,9 +3,12 @@ import AlbumList from "@/components/AlbumList/AlbumList"
 
 export default function GalleryPage() {
     return (
-        <article>
+        <>
             <Header />
-            <AlbumList />
-        </article>
+            <main>
+                <h1 className="visually-hidden">Photo Gallery</h1>
+                <AlbumList />
+            </main>
+        </>
     )
 }

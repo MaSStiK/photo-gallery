@@ -1,47 +1,19 @@
+/* Содержимое альбома */
 .album-content {
+    width: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: var(--gap-3);
 }
 
-.album-content > h1 {
-    text-align: center;
+/* Кнопка возврата к родительскому альбому */
+.album-content__back {
+    /* width: fit-content; */
 }
 
-.album-content__not-found {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-5);
-    align-items: center;
-}
-
-.album-content__grid {
-    /* React Photo Album самостоятельно рассчитывает размеры и расположение карточек */
-    width: 100%;
-    margin: 0 auto;
-}
-
-/* Карточка */
-.album-content__photo {
-    display: block;
-    cursor: pointer;
-    border: none;
-    padding: 0;
-    background: transparent;
-    overflow: hidden;
-}
-
-.album-content__photo-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-.album-content__photo-wrapper img {
-    display: block;
-    object-fit: cover;
-    user-select: none;
-}
-
+/* Сообщение о пустом альбоме */
 .album-content__empty {
     text-align: center;
+    font-size: var(--fs-large);
 }

@@ -1,38 +1,42 @@
 header {
+    width: min(1280px, 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 40px;
-
-    & h1 {
-        text-transform: uppercase;
-    }
     
-    & h2 {
-        letter-spacing: 2px;
+    padding: var(--gap-5);
+    margin: 0 auto;
+
+    & a {
+        text-decoration: none;
+        text-align: center;
+        font-size: var(--fs-large);
+    }
+
+    & .h1 {
+        text-transform: uppercase;
     }
 }
 
-header ul {
-    display: flex;
-    gap: var(--gap-5);
-    margin-top: 40px;
+header nav {
+    margin-top: 32px;
+}
 
-    & a {
-        border-bottom: 2px solid transparent;
+header ul a {
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
 
-        &.active {
+    &.active {
+        border-bottom-color: var(--black);
+    }
+
+    @media (hover: hover) {
+        &:hover {
             border-bottom-color: var(--black);
         }
+    }
 
-        @media (hover: hover) {
-            &:hover {
-                border-bottom-color: var(--black);
-            }
-        }
-
-        &:is(:active, :focus-visible) {
-            border-bottom-color: var(--black);
-        }
+    &:is(:active, :focus-visible) {
+        border-bottom-color: var(--black);
     }
 }

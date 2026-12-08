@@ -3,7 +3,7 @@
     --fs-xxlarge: 40px;
     --fs-xlarge:  32px;
     --fs-large:   24px;
-    --fs-medium:  16px;
+    --fs-medium:  20px;
     --fs-small:   14px;
     --fs-tiny:    12px;
 
@@ -36,12 +36,14 @@ h1, .h1 {
     font-family: var(--font-heading);
     font-size: var(--fs-xxlarge);
     font-weight: var(--fw-bold);
+    letter-spacing: 2px;
 }
 
 h2, .h2 {
     font-family: var(--font-heading);
     font-size: var(--fs-xlarge);
     font-weight: var(--fw-semibold);
+    letter-spacing: 2px;
 }
 
 h3, .h3 {

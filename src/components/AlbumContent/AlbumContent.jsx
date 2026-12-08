@@ -1,22 +1,17 @@
 "use client"
-import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import Image from "next/image"
-import { MasonryPhotoAlbum } from "react-photo-album"
 
 import useGalleryData from "@/hooks/useGalleryData"
 import Loader from "@/components/Loader/Loader"
-import PhotoViewer from "@/components/PhotoViewer/PhotoViewer"
 import AlbumList from "@/components/AlbumList/AlbumList"
+import PhotoList from "@/components/PhotoList/PhotoList"
 
-import "react-photo-album/masonry.css"
 import "./AlbumContent.css"
 
 export default function AlbumContent() {
     const GalleryData = useGalleryData()
     const { galleryPath } = useParams()
-    const [FullScreenSrc, setFullScreenSrc] = useState("")
 
     // Поиск папки с учётом вложенности
     const Folder = galleryPath.reduce((parent, name) => {
@@ -26,39 +21,26 @@ export default function AlbumContent() {
         )
     }, { folders: GalleryData ?? [] })
 
-    function openFS(src) { // Открытие полноэкранного просмотра
-        setFullScreenSrc(src)
-    }
+    // Путь к родительскому альбому
+    const BackHref = ["/gallery", ...galleryPath.slice(0, -1)].join("/")
 
-    function closeFS() { // Закрытие полноэкранного просмотра
-        setFullScreenSrc("")
-    }
+    // Если папка загружается - отображаем Loader
+    if (!GalleryData) return <Loader />
 
-    useEffect(() => {
-        if (!FullScreenSrc) return
-
-        const overflow = document.body.style.overflow
-
-        document.body.style.overflow = "hidden"
-
-        return () => {
-            document.body.style.overflow = overflow
-        }
-    }, [FullScreenSrc])
-
-    if (!GalleryData) return <Loader /> // Если папка загружается - отображаем Loader
-
-    if (Folder === undefined) return ( // Если папка не найдена
-        <div className="album-content__not-found">
-            <p>Папка не найдена!</p>
-            <Link href="/gallery" className="button">
-                В галерею
-            </Link>
+    // Если папка не найдена
+    if (Folder === undefined) return (
+        <div className="page-not-found">
+            <span>Album not found</span>
+            <Link className="button" href="/gallery">Back to gallery</Link>
         </div>
     )
 
     return (
-        <section className="album-content">
+        <div className="album-content">
+            <Link className="button album-content__back" href={BackHref}>
+                ← Back
+            </Link>
+
             <h1>{Folder.folderName}</h1>
 
             {/* Отображение вложенных папок */}
@@ -68,49 +50,16 @@ export default function AlbumContent() {
 
             {/* Отображение фотографий */}
             {Folder.files.length > 0 && (
-                <div className="album-content__grid">
-                    <MasonryPhotoAlbum
-                        photos={Folder.files}
-                        spacing={10}
-                        columns={width => {
-                            if (width < 480) return 2
-                            if (width < 768) return 3
-                            if (width < 1200) return 4
-
-                            return 5
-                        }}
-                        sizes={{ size: "100vw" }}
-                        onClick={({ photo }) => openFS(photo.src)}
-                        componentsProps={{
-                            button: { className: "album-content__photo" }
-                        }}
-                        render={{
-                            image: ({ alt = "", sizes }, { photo, width, height }) => (
-                                <div
-                                    className="album-content__photo-wrapper"
-                                    style={{ aspectRatio: `${width} / ${height}` }}
-                                >
-                                    <Image
-                                        src={photo.src}
-                                        alt={alt}
-                                        sizes={sizes}
-                                        fill
-                                        loading="lazy"
-                                        draggable={false}
-                                    />
-                                </div>
-                            )
-                        }}
-                    />
-                </div>
+                <PhotoList
+                    key={Folder.folderPath}
+                    photos={Folder.files}
+                />
             )}
 
             {/* Если папка пуста */}
             {!Folder.folders.length && !Folder.files.length && (
-                <p className="album-content__empty">Папка пуста</p>
+                <span className="album-content__empty">Album is empty</span>
             )}
-
-            {FullScreenSrc && <PhotoViewer src={FullScreenSrc} closeFunc={closeFS} />}
-        </section>
+        </div>
     )
 }

@@ -6,8 +6,10 @@ import clsx from "clsx"
 export default function NavLink({ children, href }) {
     const pathname = usePathname()
 
+    const isActive = pathname === href || pathname.startsWith(`${href}/`)
+
     const classes = clsx("default-transition", {
-        active: pathname.startsWith(href)
+        active: isActive
     })
 
     return (

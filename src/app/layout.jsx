@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
     const classes = clsx(inter.variable, montserrat.variable)
 
     return (
-        <html lang="ru" className={classes}>
+        <html lang="ru" className={classes} data-scroll-behavior="smooth">
             <body>
                 {children}
             </body>

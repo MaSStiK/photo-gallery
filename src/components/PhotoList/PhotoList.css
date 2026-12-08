@@ -1,0 +1,26 @@
+.photo-list {
+    /* React Photo Album самостоятельно рассчитывает размеры и расположение карточек */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Карточка */
+.photo-list__photo {
+    display: block;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.photo-list__photo-wrapper {
+    position: relative;
+    width: 100%;
+
+    & img {
+        display: block;
+        object-fit: cover;
+        user-select: none;
+    }
+}

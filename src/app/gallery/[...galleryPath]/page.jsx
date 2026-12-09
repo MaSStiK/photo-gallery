@@ -7,9 +7,7 @@ import Loader from "@/components/Loader/Loader"
 export default function FolderPage() {
     return (
         <>
-            <Suspense fallback={null}>
-                <Header />
-            </Suspense>
+            <Header />
 
             <main>
                 <Suspense fallback={<Loader />}>

@@ -1,4 +1,4 @@
-"use client";
+import { Suspense } from "react"
 import Link from "next/link"
 import NavLink from "@/components/NavLink/NavLink"
 
@@ -17,17 +17,19 @@ export default function Header() {
             </Link>
 
             <nav>
-                <ul className="flex-row">
-                    <li>
-                        <NavLink href="/portfolio">Portfolio</NavLink>
-                    </li>
-                    <li>
-                        <NavLink href="/gallery">Gallery</NavLink>
-                    </li>
-                    <li>
-                        <NavLink href="/contacts">Contacts</NavLink>
-                    </li>
-                </ul>
+                <Suspense fallback={null}>
+                    <ul className="flex-row">
+                        <li>
+                            <NavLink href="/portfolio">Portfolio</NavLink>
+                        </li>
+                        <li>
+                            <NavLink href="/gallery">Gallery</NavLink>
+                        </li>
+                        <li>
+                            <NavLink href="/contacts">Contacts</NavLink>
+                        </li>
+                    </ul>
+                </Suspense>
             </nav>
         </header>
     )

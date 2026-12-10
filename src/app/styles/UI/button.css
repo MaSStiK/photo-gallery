@@ -1,7 +1,7 @@
 :root {
-    /* Цвета кнопок */
-    --button-default: #d4d4d4;
-    --button-default-hover: #bdbdbd;
+    /* Цвета фона кнопок */
+    --button-default:       #ede8e1;
+    --button-default-hover: #e1d8cc;
 
     /* Обычная кнопка */
     --button-height: 44px;

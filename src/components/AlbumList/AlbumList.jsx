@@ -57,7 +57,7 @@ function AlbumItem({ album, loadingType }) {
                         <span className="h2">{album.folderName}</span>
 
                         <span className="album__count">
-                            <ImageIcon size={24} aria-hidden="true" />
+                            <ImageIcon size={20} aria-hidden="true" />
                             {PhotoCount} {PhotoCount === 1 ? "photo" : "photos"}
                         </span>
                     </div>

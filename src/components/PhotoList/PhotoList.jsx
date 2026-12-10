@@ -43,13 +43,19 @@ export default function PhotoList({ photos }) {
 
                     return 5
                 }}
-                sizes={{ size: "100vw" }}
+                sizes={{
+                    size: "1240px",
+                    sizes: [{
+                        viewport: "(max-width: 1280px)",
+                        size: "calc(100vw - 40px)"
+                    }]
+                }}
                 onClick={({ photo }) => openFS(photo.src)}
                 componentsProps={{
                     button: { className: "photo-list__photo" }
                 }}
                 render={{
-                    image: ({ alt = "", sizes }, { photo, width, height }) => (
+                    image: ({ alt = "", sizes }, { photo, width, height, index }) => (
                         <div
                             className="photo-list__photo-wrapper"
                             style={{ aspectRatio: `${width} / ${height}` }}
@@ -59,7 +65,7 @@ export default function PhotoList({ photos }) {
                                 alt={alt}
                                 sizes={sizes}
                                 fill
-                                loading="lazy"
+                                loading={index < 5 ? "eager" : "lazy"}
                                 draggable={false}
                             />
                         </div>

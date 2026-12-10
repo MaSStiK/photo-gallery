@@ -1,13 +1,18 @@
 import Header from "@/components/Header/Header"
-import AlbumList from "@/components/Portfolio/Portfolio"
+import Portfolio from "@/components/Portfolio/Portfolio"
 
-export default function GalleryPage() {
+export default function PortfolioPage() {
     return (
         <>
             <Header />
+
             <main>
-                <h1 className="visually-hidden">Photography Portfolio</h1>
-                <AlbumList />
+                <div className="page-heading">
+                    <h1><span className="h1 accent-letter">P</span>ortfolio</h1>
+                    <p>A selection of my best photographs</p>
+                </div>
+
+                <Portfolio />
             </main>
         </>
     )

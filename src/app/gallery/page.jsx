@@ -5,8 +5,13 @@ export default function GalleryPage() {
     return (
         <>
             <Header />
+
             <main>
-                <h1 className="visually-hidden">Photo Gallery</h1>
+                <div className="page-heading">
+                    <h1><span className="h1 accent-letter">G</span>allery</h1>
+                    <p>Albums and photo collections</p>
+                </div>
+
                 <AlbumList />
             </main>
         </>

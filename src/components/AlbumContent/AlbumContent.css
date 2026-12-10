@@ -61,10 +61,3 @@
     text-align: center;
     font-size: var(--fs-large);
 }
-
-/* Мобильная версия */
-@media screen and (max-width: 900px) {
-    .album-content {
-        gap: var(--gap-6);
-    }
-}

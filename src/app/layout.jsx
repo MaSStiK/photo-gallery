@@ -1,6 +1,8 @@
 import { Inter, Montserrat } from "next/font/google"
 import clsx from "clsx"
 
+import JotaiProvider from "@/components/JotaiProvider"
+
 import "./styles/style.css"
 import "./app.css"
 
@@ -17,8 +19,8 @@ const montserrat = Montserrat({
 })
 
 export const metadata = {
-    title: "Яков Овчинников",
-    description: "Галерея фото Якова Овчинникова",
+    title: "Iakov Ovchinnikov | Photographer",
+    description: "Photography portfolio and gallery by Iakov Ovchinnikov"
 }
 
 export default function RootLayout({ children }) {
@@ -27,7 +29,9 @@ export default function RootLayout({ children }) {
     return (
         <html lang="en" className={classes} data-scroll-behavior="smooth">
             <body>
-                {children}
+                <JotaiProvider>
+                    {children}
+                </JotaiProvider>
             </body>
         </html>
     )

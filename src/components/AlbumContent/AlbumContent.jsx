@@ -54,7 +54,7 @@ function AlbumDetails({ album }) {
 
                 <div className="page-heading">
                     <h1>
-                        <span className="h1 accent-letter">{album.folderName.charAt(0)}</span>
+                        <span className="accent-letter">{album.folderName.charAt(0)}</span>
                         {album.folderName.slice(1)}
                     </h1>
 

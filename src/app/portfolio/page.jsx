@@ -8,7 +8,7 @@ export default function PortfolioPage() {
 
             <main>
                 <div className="page-heading">
-                    <h1><span className="h1 accent-letter">P</span>ortfolio</h1>
+                    <h1><span className="accent-letter">P</span>ortfolio</h1>
                     <p>A selection of my best photographs</p>
                 </div>
 

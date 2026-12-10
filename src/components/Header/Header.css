@@ -48,7 +48,6 @@ header nav ul {
 /* Ссылки навигации */
 header ul a {
     position: relative;
-    text-decoration: none;
     font-size: var(--fs-large);
 
     /* Полоска под ссылкой */

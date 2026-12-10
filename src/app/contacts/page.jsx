@@ -8,7 +8,7 @@ export default function ContactsPage() {
 
             <main>
                 <div className="page-heading">
-                    <h1><span className="h1 accent-letter">C</span>ontacts</h1>
+                    <h1><span className="accent-letter">C</span>ontacts</h1>
                     <p>Get in touch for inquiries and collaborations</p>
                 </div>
 

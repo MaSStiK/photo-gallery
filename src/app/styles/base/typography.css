@@ -46,12 +46,7 @@ h2, .h2 {
     letter-spacing: 2px;
 }
 
-h3, .h3 {
-    font-family: var(--font-heading);
-    font-size: var(--fs-large);
-    font-weight: var(--fw-semibold);
-}
-
+h3, .h3,
 h4, .h4 {
     font-family: var(--font-heading);
     font-size: var(--fs-large);

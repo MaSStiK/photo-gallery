@@ -8,7 +8,7 @@ export default function GalleryPage() {
 
             <main>
                 <div className="page-heading">
-                    <h1><span className="h1 accent-letter">G</span>allery</h1>
+                    <h1><span className="accent-letter">G</span>allery</h1>
                     <p>Albums and photo collections</p>
                 </div>
 

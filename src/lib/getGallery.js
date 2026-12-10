@@ -51,8 +51,11 @@ async function readGalleryFolder(segments = []) {
         }
     }
 
-    // Сортировка папок от новых к старым
-    folders.sort((a, b) => b.birthtimeMs - a.birthtimeMs)
+    // Сортировка альбомов по названию
+    folders.sort((a, b) => a.folderName.localeCompare(b.folderName, undefined, {
+        numeric: true,
+        sensitivity: "base"
+    }))
 
     // Выбрать первый preview или null
     // Используем оригинал фотографии или обложку вложенной папки

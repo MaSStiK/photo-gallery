@@ -1,6 +1,5 @@
 /* Список альбомов */
 .album-list {
-    width: 100%;
     display: flex;
     flex-direction: column;
     gap: var(--gap-5);
@@ -9,21 +8,33 @@
 /* Карточка альбома */
 .album {
     display: block;
-    height: 400px;
+    height: 300px;
     position: relative;
     cursor: pointer;
     overflow: hidden;
-    background-color: #222222;
-    border-radius: 6px;
+    background-color: transparent;
+    border-radius: 20px;
+    color: var(--white);
+    text-decoration: none;
 
     @media (hover: hover) {
         &:hover .album__image img {
             transform: scale(1.05);
         }
+
+        &:hover .album__arrow {
+            background-color: var(--accent);
+            color: var(--black);
+        }
     }
 
     &:is(:active, :focus-visible) .album__image img {
         transform: scale(1.05);
+    }
+
+    &:is(:active, :focus-visible) .album__arrow {
+        background-color: var(--accent);
+        color: var(--black);
     }
 }
 
@@ -44,14 +55,93 @@
 }
 
 /* Название альбома и затемнение обложки */
-.album__label {
+.album__content {
     position: absolute;
     inset: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--gap-5);
+
+    padding: var(--gap-8);
+
+    background: linear-gradient(
+        to top,
+        #000000cc,
+        #00000055 35%,
+        transparent 75%
+    );
+}
+
+/* Информация об альбоме */
+.album__info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-2);
+    overflow-wrap: anywhere;
+}
+
+/* Количество фотографий */
+.album__count {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2);
+    font-size: var(--fs-medium);
+
+    & svg {
+        flex-shrink: 0;
+    }
+}
+
+/* Стрелка перехода в альбом */
+.album__arrow {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background-color: #00000055;
-    color: var(--white);
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    backdrop-filter: blur(8px);
+    color: inherit;
+}
+
+/* Альбом без обложки */
+.album--empty {
+    background-color: color-mix(in srgb, var(--accent) 12%, var(--bg-primary));
+    color: var(--black);
+
+    & .album__image {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 70px;
+    }
+
+    & .album__content {
+        background: none;
+    }
+}
+
+/* Мобильная версия */
+@media screen and (max-width: 900px) {
+    .album {
+        height: 220px;
+        border-radius: 12px;
+    }
+
+    .album__content {
+        gap: var(--gap-3);
+        padding: var(--gap-5);
+    }
+
+    .album__arrow {
+        width: 44px;
+        height: 44px;
+    }
 }

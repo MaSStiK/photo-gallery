@@ -44,6 +44,7 @@
     margin-top: 40px;
 }
 
+/* Мобильная версия */
 @media screen and (max-width: 900px) {
     .home {
         padding: 40px 20px;

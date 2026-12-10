@@ -58,7 +58,7 @@ h4, .h4 {
     font-weight: var(--fw-semibold);
 }
 
-p, .p, span, label { font-size: var(--fs-medium); }
+p, .p { font-size: var(--fs-medium); }
 .fs-xxlarge  { font-size: var(--fs-xxlarge); }
 .fs-xlarge   { font-size: var(--fs-xlarge); }
 .fs-large    { font-size: var(--fs-large); }
@@ -75,6 +75,7 @@ p, .p, span, label { font-size: var(--fs-medium); }
 /* Цвет текста */
 .text-white { color: var(--white); }
 .text-black { color: var(--black); }
+.text-gray  { color: var(--gray);  }
 
 /* Текст по центру */
 .text-center { text-align: center;}
@@ -96,4 +97,16 @@ a {
     color: var(--black);
     text-decoration: underline;
     cursor: pointer;
+}
+
+/* Текст с иконкой */
+.text-with-icon {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2);
+    font-size: var(--fs-medium);
+
+    & svg {
+        flex-shrink: 0;
+    }
 }

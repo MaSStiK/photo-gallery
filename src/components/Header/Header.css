@@ -9,8 +9,6 @@ header {
 
     & a {
         text-decoration: none;
-        text-align: center;
-        font-size: var(--fs-large);
     }
 
     /* Имя фотографа */

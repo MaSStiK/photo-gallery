@@ -8,6 +8,13 @@
     --gap-6: 24px;
     --gap-7: 28px;
     --gap-8: 32px;
+
+    /* Отступы между основными блоками страницы */
+    --page-gap: 40px;
+
+    @media screen and (max-width: 900px) {
+        --page-gap: 24px;
+    }
 }
 
 /* Флекс строка */

@@ -3,7 +3,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--gap-8);
+    gap: var(--page-gap);
 }
 
 /* Заголовок альбома */
@@ -19,32 +19,6 @@
     border-radius: 24px;
     gap: var(--gap-2);
     font-size: var(--fs-small);
-}
-
-/* Название альбома */
-.album-content__info {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-2);
-    min-width: 0;
-
-    & h1 {
-        letter-spacing: 0;
-        overflow-wrap: anywhere;
-    }
-}
-
-/* Количество фотографий */
-.album-content__count {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-2);
-    color: var(--gray);
-    font-size: var(--fs-medium);
-
-    & svg {
-        flex-shrink: 0;
-    }
 }
 
 /* Путь к текущему альбому */

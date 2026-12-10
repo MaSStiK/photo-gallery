@@ -1,8 +1,8 @@
 import { Inter, Montserrat } from "next/font/google"
 import clsx from "clsx"
 
-import "./app.css"
 import "./styles/style.css"
+import "./app.css"
 
 const inter = Inter({
     subsets: ["latin", "cyrillic"],
@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
     const classes = clsx(inter.variable, montserrat.variable)
 
     return (
-        <html lang="ru" className={classes} data-scroll-behavior="smooth">
+        <html lang="en" className={classes} data-scroll-behavior="smooth">
             <body>
                 {children}
             </body>

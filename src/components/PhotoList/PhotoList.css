@@ -1,19 +1,17 @@
+/* Список фотографий */
 .photo-list {
     /* React Photo Album самостоятельно рассчитывает размеры и расположение карточек */
     min-width: 0;
 }
 
-/* Карточка */
+/* Карточка фотографии */
 .photo-list__photo {
-    display: block;
-    cursor: pointer;
-    border: none;
-    padding: 0;
     background: transparent;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: var(--photo-radius);
 }
 
+/* Контейнер изображения */
 .photo-list__photo-wrapper {
     position: relative;
     width: 100%;

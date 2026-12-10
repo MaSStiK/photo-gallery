@@ -15,6 +15,7 @@ button {
     border: none;
     outline: none;
     background-color: transparent;
+    font: inherit;
     cursor: pointer;
 }
 

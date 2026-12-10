@@ -52,7 +52,7 @@ function AlbumDetails({ album }) {
                     {BackLabel}
                 </Link>
 
-                <div className="album-content__info">
+                <div className="page-heading">
                     <h1>
                         <span className="h1 accent-letter">{album.folderName.charAt(0)}</span>
                         {album.folderName.slice(1)}
@@ -60,7 +60,7 @@ function AlbumDetails({ album }) {
 
                     {AlbumCount > 0
                         ? <AlbumBreadcrumbs album={album} />
-                        : <span className="album-content__count">
+                        : <span className="text-with-icon text-gray">
                             <ImageIcon size={20} aria-hidden="true" />
                             {PhotoCount} {PhotoCount === 1 ? "photo" : "photos"}
                         </span>

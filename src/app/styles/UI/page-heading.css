@@ -4,6 +4,11 @@
     flex-direction: column;
     gap: var(--gap-3);
 
+    & h1 {
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+    }
+
     & p {
         color: var(--gray);
         font-size: var(--fs-medium);

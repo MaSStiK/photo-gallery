@@ -29,10 +29,11 @@
 
 .photo-viewer__controls button {
     width: var(--button-height);
-}
+    padding: 0;
 
-.photo-viewer__controls img {
-    filter: invert(1);
+    &:focus-visible {
+        outline-color: var(--white);
+    }
 }
 
 /* Блок удерживающий картинку по центру */

@@ -83,18 +83,6 @@
     overflow-wrap: anywhere;
 }
 
-/* Количество фотографий */
-.album__count {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-2);
-    font-size: var(--fs-medium);
-
-    & svg {
-        flex-shrink: 0;
-    }
-}
-
 /* Стрелка перехода в альбом */
 .album__arrow {
     width: 56px;
